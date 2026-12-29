@@ -1,0 +1,91 @@
+/* The map needs a box with its own width: it is a size container. */
+.map { container-type: inline-size; width: 100%; background: #0e4a55; }
+.map-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.map-art { pointer-events: none; }
+.map-art text { fill: #14222a; text-anchor: middle; font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif; font-weight: 700; }
+
+.map-shoal, .map-shallow { fill: none; stroke-linejoin: round; }
+.map-shoal { stroke: #12535f; stroke-width: 58; }
+.map-shallow { stroke: #1a626d; stroke-width: 26; }
+.map-wave { fill: none; stroke: #2f7780; stroke-width: 2; stroke-linecap: round; }
+.map-cliff { fill: #0a343d; stroke: #0a343d; stroke-width: 3; stroke-linejoin: round; }
+.map-pier { fill: #8fb0ad; }
+.map-land { stroke: #14222a; stroke-opacity: .55; stroke-width: 1.6; stroke-linejoin: round; }
+.map-canal-wall, .map-canal { fill: none; stroke: #0a343d; stroke-width: 15; }
+.map-canal { stroke: #1a626d; stroke-width: 11; }
+.map-wall { fill: #14222a; fill-opacity: .13; }
+.map-roof { fill: #14222a; fill-opacity: .26; }
+.map-verge, .map-road, .map-trail { fill: none; stroke-linecap: round; }
+.map-verge { stroke: #14222a; stroke-opacity: .22; stroke-width: 8.5; }
+.map-road { stroke: #f4f5f0; stroke-width: 6; }
+.map-dim { fill: #0e4a55; fill-opacity: .38; }
+.map-trail { stroke: #14222a; stroke-width: 3.6; }
+.map-dim, .map-trail, .map-open, .map-strength { display: none; }
+.map-dim.is-on, .map-trail.is-on, .map-open.is-on, .map-strength.is-on { display: inline; }
+
+.map-name text { font-size: 18px; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.map-name .map-short { display: none; font-size: 35px; letter-spacing: -.02em; stroke-width: 6px; }
+.map-kanji { font-size: 30px; }
+.map-name.is-on { stroke: none; }
+.map-name.is-on .map-kanji { fill: #14222a; }
+.map-art .map-seal text { fill: #f4f5f0; font-size: 14px; }
+.map-art .map-number { font-family: 'Dela Gothic One', 'Yu Gothic UI', 'Hiragino Sans', system-ui, sans-serif; font-synthesis: none; fill: #f4f5f0; }
+
+/* Everything that can move or resize is placed by --x and --y, or by --nx and --ny on a narrow map. */
+.map-at { transform: translate(var(--x), var(--y)) scale(var(--k, 1)); }
+.map-token { transition: transform .5s ease-out; }
+.map-back { fill: #f4f5f0; }
+.map-frame { fill: none; stroke: var(--frame, #14222a); stroke-width: 2.5; }
+.map-contact .map-frame { stroke: #43525a; stroke-width: 1.5; }
+.map-you .map-frame { stroke: #c62a17; stroke-width: 3; }
+.map-police .map-frame { stroke: #22355a; }
+.map-ear, .map-slash { display: none; }
+.map-ear { fill: #f4f5f0; stroke: #14222a; stroke-width: 3; }
+.map-police .map-ear { stroke: #c62a17; stroke-dasharray: 5 3; }
+.map-token.is-hearing .map-ear, .map-token.is-taken .map-slash { display: inline; }
+.map-token.is-taken .map-face { opacity: .3; }
+.map-slash { stroke: #14222a; stroke-width: 3; }
+
+.map-open path { fill: #14222a; stroke: #f4f5f0; stroke-width: 2; }
+.map-open .map-number { font-size: 15px; }
+.map-strength circle, .map-burst { fill: #14222a; stroke: #f4f5f0; stroke-width: 2.5; }
+.map-strength .map-number { font-size: 19px; }
+.map-burst { display: none; }
+.map-strength.is-origin .map-burst { display: inline; }
+.map-strength.is-origin circle { stroke: none; }
+
+.map-district { cursor: pointer; outline: none; }
+.map-line, .map-core { fill: transparent; stroke: none; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map-core { pointer-events: none; }
+.map-district:hover .map-line { stroke: #14222a; stroke-width: 3; }
+.map-district.is-selected .map-line { stroke: #14222a; stroke-width: 5; }
+.map-district:focus-visible .map-line { stroke: #14222a; stroke-width: 9; }
+.map-district:focus-visible .map-core { stroke: #f4f5f0; stroke-width: 4; }
+
+.portrait { display: block; flex: none; }
+
+@container (max-width: 620px) {
+  .map .map-svg { aspect-ratio: var(--shape); }
+  .map .map-ground { transform: var(--tall); }
+  .map .map-extra, .map .map-contact, .map .map-rival, .map .map-trail.is-on { display: none; }
+  .map .map-short { display: inline; }
+  .map .map-at { transform: translate(var(--nx), var(--ny)) scale(2); }
+  .map .map-strength { transform: translate(var(--nx), var(--ny)) scale(calc(.75 + .6 * var(--k, 1))); }
+  .map .map-open .map-number { font-size: 18px; }
+  .map .map-strength .map-number { font-size: 26px; }
+  .map .map-number { transform: translateY(1.5px); }
+  .map circle.map-ear { r: 14.2px; stroke-width: 2.4; }
+  .map .map-land, .map .map-verge, .map .map-road, .map .map-shoal, .map .map-shallow, .map .map-wave, .map .map-canal, .map .map-canal-wall { vector-effect: non-scaling-stroke; }
+  .map .map-land { stroke-width: 1; }
+  .map .map-verge { stroke-width: 3.6; }
+  .map .map-road { stroke-width: 2.4; }
+  .map .map-shoal { stroke-width: 20; }
+  .map .map-shallow { stroke-width: 9; }
+  .map .map-wave { stroke-width: 1.2; }
+  .map .map-canal-wall { stroke-width: 6; }
+  .map .map-canal { stroke-width: 4.4; }
+  .map .map-district.is-selected:not(:focus-visible) .map-line { stroke-width: 4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-token { transition: none; }
+}

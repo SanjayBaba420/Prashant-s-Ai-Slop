@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kurohama</title>
+<meta name="claude:search" content="Kurohama is a single-player strategy game about an outsider trying to be taken in by a yakuza family in a fictional Japanese port city in 1985. You pick jobs on a city map, and every story about you travels one district a day to the people who might vouch for you, and to the police. It looks like paper sheets and a district map laid on deep teal sea, with vermilion for the actions that matter.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="start">
+
+<header>
+  <h1>Kurohama <span lang="ja" aria-hidden="true">黒浜</span></h1>
+  <div id="status" hidden>
+    <p id="when"></p>
+    <div id="clock" role="group" aria-label="Clock">
+      <button type="button" id="pause" data-ui="pause">Pause</button>
+      <button type="button" id="speed0" data-speed="0">Slow</button>
+      <button type="button" id="speed1" data-speed="1">Steady</button>
+      <button type="button" id="speed2" data-speed="2">Fast</button>
+    </div>
+    <p id="money"></p>
+    <div id="heat"></div>
+    <div id="menu">
+      <button type="button" id="sound" data-ui="sound" hidden>Sound on</button>
+      <button type="button" id="help-open" data-ui="help">Help</button>
+      <button type="button" id="new-open" data-ui="new">New game</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="mapbox"><div id="map"></div></div>
+  <section id="sheet" aria-labelledby="sheet-title">
+    <h2 id="sheet-title">Kurohama is loading</h2>
+    <noscript><p>The game needs JavaScript. Turn it on and reload the page.</p></noscript>
+  </section>
+  <section id="panel" aria-labelledby="panel-title" hidden>
+    <div id="now"></div>
+    <div id="view"></div>
+  </section>
+  <section id="sponsors" aria-labelledby="sponsors-title" hidden>
+    <h2 id="sponsors-title">Four who could take you in</h2>
+    <ul id="sponsor-list"></ul>
+  </section>
+  <section id="stories" aria-labelledby="stories-title" hidden>
+    <h2 id="stories-title">Stories going round</h2>
+    <div id="story-list"></div>
+  </section>
+  <section id="log" aria-labelledby="log-title" hidden>
+    <h2 id="log-title">What has happened</h2>
+    <ol id="log-list"></ol>
+  </section>
+</main>
+
+<p id="live" class="sr" role="status"></p>
+
+<dialog id="scene" aria-labelledby="scene-title scene-note" closedby="none">
+  <div id="scene-body"></div>
+  <p id="scene-note">You have to choose one to go on.</p>
+</dialog>
+
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title" tabindex="-1">How this city works</h2>
+  <p><b>The goal.</b> Reach 60 respect with one of the four, ask them, and pass their test before 30 September.</p>
+  <p><b>Word gets around.</b> Most jobs start a story. It travels one district a day and gets weaker as it goes. Pick a choice and the map shows how far it will get and who will hear it.</p>
+  <p><b>Heat.</b> The police hear stories too. At 100 heat you are arrested. A second arrest ends it.</p>
+  <p><b>Room, food and bills.</b> ¥20,000, due every seven days. Miss three in a row and you are out.</p>
+  <p><b>Kenji and Ryo.</b> They want the same places. A sponsor takes one person only.</p>
+  <p><b>Friends.</b> Visits and gifts build trust. Trust buys favours.</p>
+  <p><b>Keys.</b> Space stops and starts the clock. Escape goes back.</p>
+  <button type="button" id="help-close" class="main" data-ui="close">Back to the city</button>
+</dialog>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title" tabindex="-1">Leave this run?</h2>
+  <p>You go back to the first screen. This run is kept in this browser, if it allows saving, until you start another.</p>
+  <div class="pair">
+    <button type="button" id="confirm-stay" data-ui="close">Keep playing</button>
+    <button type="button" id="confirm-go" class="main" data-ui="leave">Leave this run</button>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="voices.js"></script>
+<script src="sim.js"></script>
+<script src="sound.js"></script>
+<script src="map.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurohama map preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="map.css">
+<style>
+  body { margin: 0; padding: 16px; background: #0e4a55; color: #f4f5f0; font: 16px/1.4 'Zen Kaku Gothic New', system-ui, sans-serif; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  section { max-width: 1200px; margin: 0 auto; }
+  #narrow, #narrow2 { width: 375px; margin-left: -16px; }
+  #faces { display: flex; flex-wrap: wrap; gap: 16px; }
+  #faces div { width: 150px; display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  #faces span { width: 100%; }
+</style>
+<section>
+  <p>Click a district, or press Tab and Enter. Last picked: <output id="picked">none</output>.
+    <button id="move">Next day, everyone moves</button></p>
+  <h2>Plain, crowded docks, Kuga already taken</h2><div id="plain"></div>
+  <h2>Preview of a story from Lantern Row</h2><div id="preview"></div>
+  <h2>Live story, two days old</h2><div id="story"></div>
+  <h2>375 pixels wide, preview</h2><div id="narrow"></div>
+  <h2>375 pixels wide, plain</h2><div id="narrow2"></div>
+  <h2>Portraits at 96, 40 and 24</h2><div id="faces"></div>
+</section>
+<script src="data.js"></script>
+<script>
+  // Just enough of the engine to feed the map.
+  const Sim = {
+    loc: (s, id) => id === 'hq' ? 'civic' : s.actors[id] ? s.actors[id].loc : DATA.people[id].week[Math.floor(s.hour / 24) % 7],
+    reach: ({ at, L, age }) => {
+      const out = { [at]: L };
+      for (let d = 1; d <= age && L - d > 0; d++)
+        for (const id of Object.keys(out)) for (const n of DATA.districts[id].near) out[n] ??= L - d;
+      return out;
+    },
+  };
+</script>
+<script src="map.js"></script>
+<script>
+  const state = {
+    hour: 104,
+    actors: { you: { loc: 'docks' }, kenji: { loc: 'docks' }, ryo: { loc: 'docks' } },
+    people: Object.fromEntries(Object.keys(DATA.people).map(id => [id, { taken: id === 'kuga' ? 'ryo' : null }])),
+    openings: ['docks', 'docks', 'fish', 'lantern', 'oldtown', 'heights'].map((at, id) => ({ id, at, by: null })),
+  };
+  const preview = { at: 'lantern', reach: Sim.reach({ at: 'lantern', L: 3, age: 3 }), hears: [{ who: 'shindo', type: 'respect' }, { who: 'hq', type: 'heat' }, { who: 'kido', type: 'heat' }] };
+  const story = { at: 'fish', L: 3, age: 2, heard: ['morita', 'kido'] };
+  const views = { plain: { selected: 'docks' }, preview: { selected: 'lantern', preview }, story: { story }, narrow: { selected: 'lantern', preview }, narrow2: { selected: 'docks' } };
+  const maps = Object.entries(views).map(([id, view]) => {
+    const map = GameMap.mount(document.getElementById(id), { onDistrict: d => { picked.textContent = d; view.selected = d; map.update(state, view); } });
+    map.update(state, view);
+    return () => map.update(state, view);
+  });
+  move.onclick = () => {
+    state.hour += 24;
+    for (const a of Object.values(state.actors)) a.loc = DATA.districts[a.loc].near[state.hour % DATA.districts[a.loc].near.length];
+    maps.forEach(draw => draw());
+  };
+  faces.innerHTML = ['you', ...Object.keys(DATA.people), 'hq'].map(id =>
+    `<div><span>${DATA.people[id]?.name || id}</span>${[96, 40, 24].map(size => GameMap.portrait(id, size)).join('')}</div>`).join('');
+</script>
+</html>
